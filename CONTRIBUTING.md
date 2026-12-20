@@ -10,9 +10,10 @@ Keep middleware-specific procedures on their own branches:
 - `stack/rdkb`
 - `stack/yocto-qli`
 
-Each branch keeps the common repository contract and a stack-specific
-`bsp-qualcomm-bring-up-ethernet` skill. Make stack-specific edits only on the
-matching branch. Do not copy assumptions from one vendor tree to another.
+Each branch keeps the common repository contract and stack-specific
+`bsp-qualcomm-bring-up-ethernet` and `bsp-qualcomm-bring-up-wifi` skills.
+Make stack-specific edits only on the matching branch. Do not copy assumptions
+from one vendor tree to another.
 
 ## Skill requirements
 
@@ -38,11 +39,11 @@ appropriate and permitted.
 
 ## Adding a middleware profile
 
-Create a new `stack/<name>` branch from `main`. Add
-`.github/skills/bsp-qualcomm-bring-up-ethernet/references/stack-workflow.md`
-with verified stack-specific workflow details, then update the skill to use
-that reference. Document any product-specific limitations and validation
-requirements. Keep the slash-command skill name consistent across branches.
+Create a new `stack/<name>` branch from `main`. Add verified stack-specific
+workflow references for both Ethernet and Wi-Fi bring-up, then update each
+skill to use its reference. Document product-specific limitations and
+validation requirements. Keep slash-command skill names consistent across
+branches.
 
 ## Validation
 

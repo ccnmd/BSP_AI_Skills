@@ -9,8 +9,11 @@ Skills are written for GitHub Copilot's repository skill discovery format:
 ## Middleware branches
 
 Use the branch matching the source tree being developed. Each stack branch
-provides the same entry point, `/bsp-qualcomm-bring-up-ethernet`, with
-stack-specific investigation and validation guidance.
+provides the same Ethernet and Wi-Fi bring-up entry points, with stack-specific
+investigation and validation guidance:
+
+- `/bsp-qualcomm-bring-up-ethernet`
+- `/bsp-qualcomm-bring-up-wifi`
 
 | Branch | Intended source tree |
 |---|---|
@@ -45,7 +48,7 @@ correct driver and configuration.
 ## Current scope
 
 - Shared evidence-first and change-safety contract on `main`.
-- Ethernet bring-up skill on each middleware branch.
+- Ethernet and Wi-Fi bring-up skills on each middleware branch.
 - No automatic flashing, rebooting, provisioning, or publishing.
 - No claim of support for a board until its source tree and hardware evidence
   have been checked.
