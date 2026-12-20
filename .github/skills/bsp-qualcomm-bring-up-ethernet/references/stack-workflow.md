@@ -1,17 +1,42 @@
-# Middleware profile
+# Qualcomm Linux Yocto Ethernet bring-up profile
 
-This branch's middleware-specific workflow belongs here.
+Scope: Qualcomm Linux/QLI products built from `meta-qcom` and related Yocto
+layers. This profile is not a substitute for QSDK, OpenWrt, prplOS, or RDK-B
+product procedures.
 
-Before adding instructions, verify them against the exact source tree and
-release. Document:
+## Establish the build and board
 
-- How to identify the relevant target/board and kernel version.
-- The repository-specific locations of board descriptions, kernel config,
-  driver patches, image/package metadata, and build configuration.
-- How changes are applied persistently (patch, layer, package, or source).
-- The narrow validation commands and expected outputs.
-- Known limitations and hardware facts requiring board documentation or
-  measurement.
+Inspect the top-level documentation, manifests/lock files, `kas` or other
+build configuration, enabled layers, machine configuration, kernel recipe,
+release branch, and kernel version. Identify the exact SoC, board/revision,
+machine name, and supported build target from the checkout; do not infer a
+machine name from the marketing name.
 
-Do not rely only on generic examples or remembered vendor paths. Keep this
-profile concise and link to versioned, public documentation where possible.
+Trace Ethernet support across:
+
+- The selected machine/board configuration and DTS/DTSI or overlays.
+- Kernel recipe, patches, config fragments, and the actual Ethernet MAC/PCS,
+  MDIO, PHY/switch drivers.
+- Firmware and package/image dependencies.
+- Any required userspace or network-manager integration.
+
+Use the matching board documentation and existing reference-board sources.
+Confirm PHY address, interface mode, reset, clocks, power, and switch wiring
+from the schematic or documented design. Do not copy data from another QLI
+release or SoC without verifying compatibility.
+
+## Build and validate
+
+Follow the checked-out release's build instructions and lock/config
+selection. Make persistent changes in the layer/recipe/patch location used
+by that release, not generated work directories. Confirm the patch is applied
+and the selected kernel config includes the required driver before building.
+Run the narrowest applicable kernel/DTS check, followed by the documented
+machine image build. Report the exact machine, layer revisions, commands, and
+results.
+
+For board validation, check kernel probe logs and PHY/switch discovery, then
+link state, speed/duplex, port mapping, and traffic. A successful Yocto build
+does not prove the board hardware works. Do not flash, provision, or reboot a
+target unless explicitly requested and the correct recovery procedure is
+known.
